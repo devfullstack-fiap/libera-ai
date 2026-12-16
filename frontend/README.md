@@ -21,13 +21,3 @@ npm run dev            # http://localhost:5173
 ## Scripts
 
 `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm run format`.
-
-## Docker
-
-Na raiz do repositório:
-
-```bash
-docker compose up --build frontend
-```
-
-A aplicação fica em http://localhost:5173. `VITE_API_URL` pode ser definida no ambiente.
