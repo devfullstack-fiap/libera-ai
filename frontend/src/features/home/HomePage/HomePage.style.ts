@@ -1,8 +1,6 @@
-import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-import { routes } from '../../app/routes';
 
-const Hero = styled.main`
+export const Main = styled.main`
   max-width: 960px;
   margin: 0 auto;
   padding: ${({ theme }) => theme.spacing.xxl} ${({ theme }) => theme.spacing.md};
@@ -32,21 +30,3 @@ const Hero = styled.main`
     text-decoration: none;
   }
 `;
-
-export function HomePage() {
-  return (
-    <Hero>
-      <h1>Libera Aí</h1>
-      <p>Simule, solicite e acompanhe seu crédito em um só lugar.</p>
-      <nav>
-        {routes
-          .filter((r) => r.path !== '/')
-          .map((r) => (
-            <Link key={r.path} to={r.path}>
-              {r.label}
-            </Link>
-          ))}
-      </nav>
-    </Hero>
-  );
-}
