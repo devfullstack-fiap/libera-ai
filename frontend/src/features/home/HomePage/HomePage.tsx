@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { routes } from '../../../app/routes';
-import { Main } from './HomePage.style';
+import { Container } from './HomePage.style';
 
 export function HomePage() {
   return (
-    <Main>
+    <Container>
       <h1>Libera Aí</h1>
       <p>Simule, solicite e acompanhe seu crédito em um só lugar.</p>
       <nav>
@@ -16,6 +16,6 @@ export function HomePage() {
             </Link>
           ))}
       </nav>
-    </Main>
+    </Container>
   );
 }

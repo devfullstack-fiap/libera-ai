@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-const Wrapper = styled.main`
+export const Container = styled.main`
   max-width: 960px;
   margin: 0 auto;
   padding: ${({ theme }) => theme.spacing.xl} ${({ theme }) => theme.spacing.md};
@@ -14,16 +14,3 @@ const Wrapper = styled.main`
     padding: ${({ theme }) => theme.spacing.xxl} ${({ theme }) => theme.spacing.lg};
   }
 `;
-
-interface Props {
-  title: string;
-}
-
-export function PagePlaceholder({ title }: Props) {
-  return (
-    <Wrapper>
-      <h1>{title}</h1>
-      <p>Página em construção.</p>
-    </Wrapper>
-  );
-}
