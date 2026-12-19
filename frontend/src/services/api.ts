@@ -1,3 +1,11 @@
-import { env } from "../app/config/env";
+import axios from 'axios';
+import { env } from '../app/config/env';
 
-export const API_URL = env.apiBaseUrl;
+const api = axios.create({
+  baseURL: env.apiBaseUrl,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+export default api;
