@@ -1,0 +1,57 @@
+{
+  "name": "libera-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "nest build",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main.js",
+    "migration:run": "typeorm migration:run -d dist/infrastructure/database/data-source.js",
+    "migration:revert": "typeorm migration:revert -d dist/infrastructure/database/data-source.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.14",
+    "@nestjs/config": "4.0.4",
+    "@nestjs/core": "11.2.14",
+    "@nestjs/platform-express": "11.2.14",
+    "@nestjs/typeorm": "11.0.3",
+    "dotenv": "18.0.10",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "typeorm": "1.1.4"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "11.0.24",
+    "@nestjs/schematics": "11.1.0",
+    "@nestjs/testing": "11.2.14",
+    "@types/jest": "30.0.0",
+    "@types/node": "22.20.8",
+    "jest": "30.5.2",
+    "prettier": "3.10.3",
+    "ts-jest": "29.4.15",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "glob": "14.0.9",
+    "minimatch": "11.0.13"
+  },
+  "jest": {
+    "moduleFileExtensions": ["js", "json", "ts"],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": ["**/*.(t|j)s"],
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node"
+  }
+}

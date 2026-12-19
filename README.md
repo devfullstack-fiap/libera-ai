@@ -10,7 +10,37 @@ Projeto do hackathon da fase da pós-graduação FIAP: plataforma em que cliente
 
 ## Como rodar localmente
 
-Pré-requisitos e comandos serão detalhados conforme a fundação de cada frente for entregue (issues #1 e #2). A execução conteinerizada via Docker Compose está prevista na fundação do backend.
+### Backend com Docker Compose
+
+Pré-requisitos: Docker e Docker Compose v2.
+
+```bash
+cp backend/.env.example backend/.env
+docker compose --env-file backend/.env up --build
+```
+
+A API fica disponível em `http://localhost:3000` e o PostgreSQL em `localhost:5432`. O Compose aguarda o healthcheck do PostgreSQL antes de iniciar a API, aplica as migrations e verifica a API em `GET /health`. Para encerrar, use `docker compose down`; para também remover os dados locais, use `docker compose down -v`.
+
+O Compose usa valores locais de desenvolvimento por padrão. Não reutilize essas credenciais em ambientes compartilhados ou de produção.
+
+### Backend sem Docker
+
+Pré-requisitos: Node.js 22+ e PostgreSQL 16+.
+
+```bash
+cp backend/.env.example backend/.env
+cd backend
+npm ci
+npm run build
+npm run migration:run
+npm run start:dev
+```
+
+O banco deve estar disponível conforme as variáveis de `backend/.env` antes de aplicar as migrations. Os testes unitários são executados com `npm test` dentro de `backend/`.
+
+### Fluxo de contribuição
+
+Crie uma branch a partir da branch padrão, implemente a issue, execute build e testes, abra um pull request referenciando a issue e aguarde revisão antes do merge. Não envie arquivos `.env` nem credenciais reais; use o `.env.example` versionado como modelo.
 
 ## Organização do trabalho
 
