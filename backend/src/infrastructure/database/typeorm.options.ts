@@ -1,15 +1,18 @@
+import { ConfigService } from "@nestjs/config";
 import { TypeOrmModuleOptions } from "@nestjs/typeorm";
+import { Environment } from "../config/environment";
 
-export function typeOrmOptions(): TypeOrmModuleOptions {
-  return {
-    type: "postgres",
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    username: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    autoLoadEntities: true,
-    synchronize: false,
-    migrationsRun: false,
-  };
-}
+// typeorm.options.ts
+export const typeOrmOptions = (
+  config: ConfigService<Environment, true>,
+): TypeOrmModuleOptions => ({
+  type: "postgres",
+  host: config.get("DB_HOST", { infer: true }),
+  port: config.get("DB_PORT", { infer: true }),
+  username: config.get("DB_USER", { infer: true }),
+  password: config.get("DB_PASSWORD", { infer: true }),
+  database: config.get("DB_NAME", { infer: true }),
+  autoLoadEntities: true,
+  synchronize: false,
+  migrationsRun: false,
+});

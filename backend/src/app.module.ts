@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { ConfigModule } from "@nestjs/config";
+import { ConfigModule, ConfigService } from "@nestjs/config";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { validateEnvironment } from "./infrastructure/config/environment";
 import { HealthModule } from "./health/health.module";
@@ -12,6 +12,7 @@ import { typeOrmOptions } from "./infrastructure/database/typeorm.options";
       validate: validateEnvironment,
     }),
     TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
       useFactory: typeOrmOptions,
     }),
     HealthModule,
