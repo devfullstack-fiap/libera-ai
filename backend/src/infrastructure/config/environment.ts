@@ -1,54 +1,30 @@
-export interface Environment {
-  NODE_ENV: string;
-  PORT: number;
-  DB_HOST: string;
-  DB_PORT: number;
-  DB_USER: string;
-  DB_PASSWORD: string;
-  DB_NAME: string;
-}
+import { z } from "zod";
+
+const port = z.coerce.number().int().min(1).max(65535);
+
+const environmentSchema = z.object({
+  NODE_ENV: z
+    .enum(["development", "production", "test"])
+    .default("development"),
+  PORT: port.default(3000),
+  DB_HOST: z.string().min(1),
+  DB_PORT: port.default(5432),
+  DB_USER: z.string().min(1),
+  DB_PASSWORD: z.string().min(1),
+  DB_NAME: z.string().min(1),
+});
+
+export type Environment = z.infer<typeof environmentSchema>;
 
 export function validateEnvironment(
-  environment: Record<string, unknown>,
+  config: Record<string, unknown>,
 ): Environment {
-  const required = [
-    "NODE_ENV",
-    "PORT",
-    "DB_HOST",
-    "DB_PORT",
-    "DB_USER",
-    "DB_PASSWORD",
-    "DB_NAME",
-  ] as const;
-  const missing = required.filter(
-    (key) =>
-      environment[key] === undefined ||
-      environment[key] === null ||
-      environment[key] === "",
-  );
-
-  if (missing.length > 0) {
-    throw new Error(
-      `Variáveis de ambiente obrigatórias ausentes: ${missing.join(", ")}`,
-    );
+  const result = environmentSchema.safeParse(config);
+  if (!result.success) {
+    const issues = result.error.issues
+      .map((i) => `${i.path.join(".")}: ${i.message}`)
+      .join("\n");
+    throw new Error(`Variáveis de ambiente inválidas:\n${issues}`);
   }
-
-  const port = Number(environment.PORT);
-  const databasePort = Number(environment.DB_PORT);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error("A variável PORT deve ser um número entre 1 e 65535.");
-  }
-  if (
-    !Number.isInteger(databasePort) ||
-    databasePort < 1 ||
-    databasePort > 65535
-  ) {
-    throw new Error("A variável DB_PORT deve ser um número entre 1 e 65535.");
-  }
-
-  return {
-    ...(environment as Omit<Environment, "PORT" | "DB_PORT">),
-    PORT: port,
-    DB_PORT: databasePort,
-  };
+  return result.data;
 }
