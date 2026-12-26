@@ -12,6 +12,6 @@ export default new DataSource({
   username: environment.DB_USER,
   password: environment.DB_PASSWORD,
   database: environment.DB_NAME,
-  migrations: ["dist/infrastructure/database/migrations/*.js"],
+  migrations: ["dist/database/migrations/*.js"],
   synchronize: false,
 });
