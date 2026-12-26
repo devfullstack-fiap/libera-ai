@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import { validateEnvironment } from "./infrastructure/config/environment";
-import { HealthModule } from "./health/health.module";
-import { typeOrmOptions } from "./infrastructure/database/typeorm.options";
+import { validateEnvironment } from "./config/environment";
+import { typeOrmOptions } from "./database/typeorm.options";
+import { HealthModule } from "./modules/health/health.module";
 
 @Module({
   imports: [
